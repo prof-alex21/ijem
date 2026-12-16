@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>IJEM - Inicio</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  #neon-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .contenido {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 20px 80px 20px; /* Espacio inferior para no chocar con el footer */
+  }
+	/* LOGOTIPO */
+	  .logo-neon {
+    width: 190px; /* Tamaño ideal para que se lean bien las letras del escudo */
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 10px;
+    mix-blend-mode: screen; /* Vuelve transparente todo el fondo negro de la imagen */
+    filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.5)); /* Refuerza el brillo neón */
+  }
+
+/* FORMATO TITULO */
+  .titulo-neon {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: bold;
+    letter-spacing: 14px;
+    text-align: center;
+    color: #e0ffff;
+    text-shadow:
+      0 0 7px #00f3ff,
+      0 0 15px #00f3ff,
+      0 0 30px #00f3ff,
+      0 0 60px #0088ff;
+    margin-bottom: 40px; /* Espacio entre IJEM y los botones */
+  }
+	/* FORMATO SUBTITULO */
+	.subtitulo-neon {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: clamp(4rem);
+    font-weight: 100;
+    letter-spacing: 14px;
+    text-align: center;
+    color: #e0ffff;
+    text-shadow:
+      0 0 7px #00f3ff,
+      0 0 15px #00f3ff,
+      0 0 30px #00f3ff,
+      0 0 60px #0088ff;
+    margin-bottom: 40px; /* Espacio entre IJEM y los botones */
+  }
+  /* Logotipo estilo neón arriba del texto */
+  .logo-neon {
+    width: 120px; /* Ajusta el tamaño de tu logo aquí */
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 50%; /* Quita esta línea si tu logo es cuadrado */
+    border: 2px solid #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.6), inset 0 0 10px rgba(0, 243, 255, 0.3);
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .titulo-neon {
+    font-size: clamp(4rem, 12vw, 8.5rem);
+    font-weight: bold;
+    letter-spacing: 12px;
+    text-align: center;
+    color: #e0ffff;
+    text-shadow:
+      0 0 7px #00f3ff,
+      0 0 15px #00f3ff,
+      0 0 30px #00f3ff,
+      0 0 60px #0088ff;
+    margin-bottom: 35px;
+  }
+
+  .contenedor-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .boton-neon {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: #00f3ff;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00f3ff;
+    border-radius: 8px;
+    padding: 14px 28px;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.4), inset 0 0 10px rgba(0, 243, 255, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .boton-neon:hover {
+    background-color: #00f3ff;
+    color: #000000;
+    box-shadow: 0 0 20px #00f3ff, 0 0 40px #00f3ff;
+    transform: translateY(-3px);
+  }
+
+  /* Pie de página estilo neón */
+  .pie-pagina {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    background-color: rgba(0, 0, 0, 0.85);
+    border-top: 1px solid rgba(0, 243, 255, 0.4);
+    box-shadow: 0 -2px 15px rgba(0, 243, 255, 0.2);
+    color: #e0ffff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .pie-pagina span {
+    color: #00f3ff;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 243, 255, 0.7);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="neon-particles"></canvas>
+
+<div class="contenido">
+  <!-- INSERTAR LOGOTIPO -->
+  <img src="Imagenes/Logo_Neon.png" width="387" height="384" alt=""/>
+
+  <!-- INSERTAR TITULO Y SUBTITULO -->
+  <h1 class="titulo-neon">IJEM</h1>
+  <h1 class="subtitulo-neon">PREPARATORIA</h1>
+
+  <div class="contenedor-botones">
+    <a href="periodo1.html" class="boton-neon">PERIODO 1</a>
+    <a href="periodo2.html" class="boton-neon">PERIODO 2</a>
+    <a href="periodo3.html" class="boton-neon">PERIODO 3</a>
+    <a href="periodo4.html" class="boton-neon">PERIODO 4</a>
+  </div>
+</div>
+
+<footer class="pie-pagina">
+  <div>Visitas: <span id="contador-visitas">1</span></div>
+  <div>Fecha: <span id="fecha-actual"></span></div>
+  <div>Autor: <span>Ing. Alejandro Patiño Rodríguez</span></div>
+</footer>
+
+<script>
+  // 1. CONTADOR DE VISITAS Y FECHA AUTOMÁTICA
+  window.addEventListener("DOMContentLoaded", function() {
+    // Fecha actual formateada
+    const hoy = new Date();
+    const opcionesFecha = { day: '2-digit', month: '2-digit', year: 'numeric' };
+    document.getElementById("fecha-actual").textContent = hoy.toLocaleDateString('es-MX', opcionesFecha);
+
+    // Contador de visitas guardado en el navegador
+    let visitas = localStorage.getItem("visitas_ijem");
+    visitas = visitas ? parseInt(visitas) + 1 : 1;
+    localStorage.setItem("visitas_ijem", visitas);
+    document.getElementById("contador-visitas").textContent = visitas;
+  });
+
+  // 2. GENERADOR DE SONIDOS FUTURISTAS PARA LOS BOTONES (Web Audio API)
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  function reproducirSonido(tipo) {
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    if (tipo === 'hover') {
+      // Sonido corto y suave al pasar el cursor
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+      gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } else if (tipo === 'click') {
+      // Sonido tipo confirmación digital al hacer clic
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.15);
+      gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+  }
+
+  // Aplicar sonidos a todos los botones
+  const botones = document.querySelectorAll('.boton-neon');
+  botones.forEach(boton => {
+    boton.addEventListener('mouseenter', () => reproducirSonido('hover'));
+    boton.addEventListener('click', function(e) {
+      e.preventDefault(); // Pausa un instante para que se escuche el clic antes de abrir la página
+      reproducirSonido('click');
+      const destino = this.getAttribute('href');
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 180);
+    });
+  });
+
+  // 3. ANIMACIÓN DE PARTÍCULAS NEÓN
+  window.onload = function() {
+    const canvas = document.getElementById("neon-particles");
+    const ctx = canvas.getContext("2d");
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", function() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const numParticulas = 65;
+    const particulas = [];
+
+    for (let i = 0; i < numParticulas; i++) {
+      particulas.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radio: Math.random() * 2.5 + 1.5,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2
+      });
+    }
+
+    function animar() {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = "#00f3ff";
+      ctx.fillStyle = "#00f3ff";
+
+      for (let i = 0; i < particulas.length; i++) {
+        let p = particulas[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < particulas.length; j++) {
+          let p2 = particulas[j];
+          let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.strokeStyle = "rgba(0, 243, 255, " + (1 - dist / 110) + ")";
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>IJEM - 1er Periodo</title>
+<style>
+  /* BARRA DE DESPLAZAMIENTO (SCROLLBAR) NEÓN CIAN */
+  
+  /* Soporte para Firefox */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #00f3ff #000a12;
+  }
+
+  /* Soporte para Chrome, Edge, Safari y Opera */
+  ::-webkit-scrollbar {
+    width: 30px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #000a12;
+    border-left: 1px solid rgba(0, 243, 255, 0.25);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 243, 255, 0.55);
+    border-radius: 6px;
+    border: 1px solid #00f3ff;
+    box-shadow: inset 0 0 6px #00f3ff;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00f3ff;
+    box-shadow: 0 0 12px #00f3ff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: #000000;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #e0ffff;
+  }
+
+  /* COLOR DE HIPERVINCULO GENERAL (EXCEPTO BOTONES) */
+  a:not(.boton-volver):not(.boton-practica) {
+    color: #FF0000;
+  }
+
+  a:not(.boton-volver):not(.boton-practica):hover {
+    color: #51C2F8;
+  }
+
+  a:not(.boton-volver):not(.boton-practica):active {
+    color: #E8FF00;
+  }
+
+  /* FONDO ANIMADO DE INFORMÁTICA */
+  #fondo-informatica {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ENCABEZADO HORIZONTAL FIJO */
+  .encabezado-neon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid #00f3ff;
+    box-shadow: 0 4px 20px rgba(0, 243, 255, 0.35);
+  }
+
+  .grupo-izquierda {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .logo-encabezado {
+    width: 85px;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.6));
+  }
+
+  .titulo-periodo {
+    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+    font-weight: bold;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #e0ffff;
+    text-shadow:
+      0 0 7px #00f3ff,
+      0 0 15px #00f3ff,
+      0 0 30px #0088ff;
+  }
+  .titulo-i {
+    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #e0ffff;
+    text-shadow:
+      0 0 7px #00f3ff,
+      0 0 15px #00f3ff,
+      0 0 30px #0088ff;
+  }
+  .boton-volver {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: #00f3ff;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00f3ff;
+    border-radius: 8px;
+    padding: 10px 22px;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.4), inset 0 0 8px rgba(0, 243, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .boton-volver:hover {
+    background-color: #00f3ff;
+    color: #000000;
+    box-shadow: 0 0 20px #00f3ff, 0 0 35px #00f3ff;
+  }
+
+  /* BOTÓN DE PRÁCTICAS ESTILO NEÓN ROJO (IDÉNTICO A INICIO) */
+  .fila-practica {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+  }
+
+  .boton-practica {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ff2a55;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ff2a55;
+    border-radius: 8px;
+    padding: 10px 22px;
+    box-shadow: 0 0 10px rgba(255, 42, 85, 0.45), inset 0 0 8px rgba(255, 42, 85, 0.25);
+    transition: all 0.3s ease;
+  }
+
+  .boton-practica:hover {
+    background-color: #ff2a55;
+    color: #000000;
+    box-shadow: 0 0 20px #ff2a55, 0 0 35px #ff2a55;
+  }
+
+  .boton-practica:active {
+    transform: scale(0.97);
+  }
+
+  /* ÁREA PRINCIPAL PARA INFORMACIÓN DEL PERIODO */
+  .contenedor-principal {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 150px auto 90px auto; /* Margen superior ajustado al encabezado fijo */
+    padding: 30px;
+    background-color: rgba(0, 10, 18, 0.78);
+    border: 1px solid rgba(0, 243, 255, 0.5);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.18);
+  }
+
+  .contenedor-principal h2 {
+    color: #00f3ff;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+  }
+
+  .contenedor-principal p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+
+  /* PIE DE PÁGINA */
+  .pie-pagina {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    background-color: rgba(0, 0, 0, 0.85);
+    border-top: 1px solid rgba(0, 243, 255, 0.4);
+    box-shadow: 0 -2px 15px rgba(0, 243, 255, 0.2);
+    color: #e0ffff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .pie-pagina span {
+    color: #00f3ff;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 243, 255, 0.7);
+  }
+
+  /* Ajuste para pantallas pequeñas */
+  @media (max-width: 650px) {
+    .encabezado-neon {
+      flex-direction: column;
+      gap: 15px;
+      padding: 15px 20px;
+    }
+    .contenedor-principal {
+      margin-top: 210px; /* Más espacio arriba en móviles al apilarse el encabezado */
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fondo-informatica"></canvas>
+
+<!-- ENCABEZADO HORIZONTAL -->
+<header class="encabezado-neon">
+  <div class="grupo-izquierda">
+    <img src= "Imagenes/Escudo_Plata.gif" alt="Logo IJEM" class="logo-encabezado">
+    <h1 class="titulo-periodo">1er Periodo</h1>
+	<h1 class="titulo-informacion">Información Digital</h1>
+  </div>
+  <a href="index.html" class="boton-volver">INICIO</a>
+</header>
+
+<!-- AQUÍ PUEDES AGREGAR EL CONTENIDO DE TUS TEMAS O ACTIVIDADES -->
+<main class="contenedor-principal">
+  <h2>Objetivos Específicos</h2>
+  <p>
+    El estudiante desarrollará las habilidades digitales necesarias, en el entorno escolar y 
+    personal, para el análisis, procesamiento y obtención de conclusiones de la información 
+    digital generada en diversos medios electrónicos, que pueda aplicar en la solución de 
+    problemas computables con un enfoque algorítmico a través del manejo ético, seguro y 
+    confiable de la información.
+  </p>
+  <br>
+
+  <!-- 1.1 Búsqueda de información -->
+  <p><b>1.1 Búsqueda de información: búsqueda básica y especializada en buscadores, 
+  bases de datos, bibliotecas digitales y sitios institucionales.</b>
+  Los buscadores son sitios web donde se puede encontrar todo tipo de información, desde 
+  indicaciones de ruta, recetas, imágenes hasta programas universitarios, etc.
+  Estos sitios satisfacen las necesidades de muchas personas que necesitan aprender sobre 
+  un tema específico, pero <b>¿Cuál es la diferencia entre un buscador y un navegador?</b>
+  </p>
+  <p>&nbsp;</p>
+
+  <!-- INSERTAR IMAGEN 01 -->
+  <center>
+    <img src= "Imagenes/01_Busqueda Informacion.jpg" width="648" height="864" alt=""/>
+    <!-- INSERTAR VIDEO 01 -->
+    <iframe width="667" height="378" 
+    src="https://www.youtube.com/embed/uF6_ItF6CDA?si=wwDl0XxanOcUxQp2" 
+    title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </center>
+  <br>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 01 -->
+  <div class="fila-practica">
+    <a href="Actividades/01_1P_Definición y conceptos.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 1</a>
+	  <span><font color= #EBF543>(Definición y conceptos)</font></span>
+  </div>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 02 -->
+  <div class="fila-practica">
+    <a href="Actividades/02_1P_Búsqueda de información.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 2</a>
+	  <span><font color= #EBF543>(Búsqueda de información)</font></span>
+  </div>
+  <br>
+
+  <!-- 1.2 Evolución del procesamiento de la información -->
+  <p><b>1.2 Evolución del procesamiento de la información.</b>
+  Concebir el mundo actual sin el apoyo de las computadoras en la vida cotidiana es 
+  prácticamente imposible. La dependencia mundial de estos equipos ha pasado de un 
+  simple cálculo aritmético a operaciones tan complejas como el movimiento de tropas en 
+  una guerra o la precisión de un corte en una cirugía realizada con el apoyo de 
+  computadoras. Son innumerables, pero <b>¿Sabes cómo han evolucionado a lo largo de 
+  los años?</b></p>
+  <br>
+
+  <!-- INSERTAR IMAGEN 02 -->
+  <center><img src="Imagenes/02_Evolucion.jpg" width="648" height="864" alt=""/></center>
+  <br>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 03 -->
+  <div class="fila-practica">
+    <a href="Actividades/03_1P_Personajes de la informática.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 3</a>
+	  <span><font color= #EBF543>(Personajes de la informática)</font></span>
+  </div>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 04 -->
+  <div class="fila-practica">
+    <a href="Actividades/04_1P_Generaciones de la informática.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 4</a>
+	  <span><font color= #EBF543>(Generaciones de la informática)</font></span>
+  </div>
+  <br>
+
+  <!-- 1.3 Codificación de la información -->
+  <p><b>1.3 Codificación de la información, unidades básicas de información y almacenamiento 
+  de datos: bytes, kilobytes, entre otros.</b>
+  Los circuitos electrónicos, y por lo tanto las computadoras, funcionan internamente con 
+  dos niveles de voltaje, por lo que su sistema de numeración natural es binario. Los 
+  microcircuitos programables son digitales, lo que significa que solo funcionan con dos 
+  niveles de voltaje. Estos niveles, por abstracción, se simbolizan con los números 0 y 1, 
+  razón por la cual el lenguaje máquina solo utiliza estos signos. Esto permite el uso de las 
+  teorías del álgebra de Boole y el sistema binario en el diseño y la programación de este 
+  tipo de circuitos. <b>¿Sabes cómo se realiza esta comunicación?</b></p>
+  <br>
+
+  <!-- INSERTAR IMAGEN 03 -->
+  <center><img src="Imagenes/02_Sistema Binario.jpeg" width="648" height="864" alt=""/></center>
+  <br>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 05 -->
+  <div class="fila-practica">
+    <a href="Actividades/05_1P Conversiones.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 5</a>
+	  <span><font color= #EBF543>(Conversiones)</font></span>
+  </div>
+  <br>
+
+  <!-- 1.4 Almacenamiento de información en dispositivos digitales físicos o lógicos -->
+  <p><b>1.4 Almacenamiento de información en dispositivos digitales físicos o lógicos.</b>
+  Tanto las unidades o dispositivos mediante los cuales la computadora se comunica con el 
+  exterior como los sistemas que almacenan o archivan información se denominan 
+  periféricos: <b>¿Sabes qué son y cómo se clasifican?</b></p>
+  <br>
+
+  <!-- INSERTAR IMAGEN 04 -->
+  <center><img src="Imagenes/04_Almacenamiento.jpg" width="648" height="864" alt=""/></center>
+  <br>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 06 -->
+  <div class="fila-practica">
+    <a href="Actividades/06_1P Dispositivos de almacenamiento.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 6</a>
+	  <span><font color= #EBF543>(Dispositivos de almacenamiento)</font></span>
+  </div>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 07 -->
+  <div class="fila-practica">
+    <a href="Actividades/07_1P Trabajando en la nube.pdf" title="Unidad I" target="_blank" class="boton-practica">Práctica 7</a>
+	  <span><font color= #EBF543>(Trabajando en la nube)</font></span>
+  </div>
+  <br>
+
+  <!-- 1.5 Criterios de gestión de la información -->
+  <p><b>1.5 Criterios de gestión de la información: gestión segura de la información 
+  (antimalware); gestión fiable de la información; gestión ética de la información.</b>
+  El término "virus informático" se debe a su enorme similitud con los virus biológicos. De la 
+  misma manera que los virus biológicos entran en el cuerpo humano e infectan una célula, 
+  que a su vez infecta nuevas células, los virus informáticos entran en los ordenadores e 
+  infectan archivos insertando su "código" en ellos. Cuando se ejecuta el programa 
+  infectado, el código se ejecuta y el virus continúa propagándose. <b>¿Sabes qué es el 
+  malware, cómo se clasifica y cómo se puede evitar?</b></p>
+  <br>
+
+  <!-- INSERTAR IMAGEN 05 -->
+  <center><img src="Imagenes/05_Gestion_Seguridad.jpg" width="648" height="864" alt=""/></center>
+  <br>
+
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 08 -->
+  <div class="fila-practica">
+    <a href="Actividades/08_1P Tipos de malware.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 8</a>
+	  <span><font color= #EBF543>(Tipos de malware)</font></span>
+  </div>
+  <br>
+
+  <!-- Ética de la informática -->
+  <p>Desde que Internet se hizo presente en la vida de las personas, en relativamente poco 
+  tiempo nos hemos percatado de las grandes ventajas e innumerables beneficios de su uso. 
+  Primero, para buscar información, y segundo, para establecer comunicación con otro 
+  punto de acceso y facilitar el envío de archivos, documentos, dinero o datos 
+  confidenciales.
+  Este último plan es el que ha atraído a entidades maliciosas que interceptan dichos 
+  mensajes para comerciar con los datos obtenidos o simplemente para vulnerar los 
+  sistemas de seguridad y, cuando logran entrar, lograr su objetivo. Consideraremos 
+  ciberdelito cualquier intento de alterar, dañar, destruir o violar una red.
+  <b>¿Sabes qué es la ética informática? ¿Qué es la Policía Preventiva de Ciberdelincuencia? 
+  ¿Qué son los ciberdelitos y cómo se castigan?</b></p>
+  <br>
+
+<!-- INSERTAR IMAGEN 06 -->
+  <center><img src= "Imagenes/06_Etica_Informatica.jpg" width="648" height="864" alt=""/></center>
+  <br>
+	
+  <!-- HIPERVINCULO UNIDAD I ACTIVIDAD 09 -->
+  <div class="fila-practica">
+    <a href="Actividades/09_1P Ética informática.docx" title="Unidad I" target="_blank" class="boton-practica">Práctica 9</a>
+	  <span><font color= #EBF543>(Ética informática)</font></span>
+  </div>
+  <br>
+</main>
+
+<footer class="pie-pagina">
+  <div>Visitas: <span id="contador-visitas">1</span></div>
+  <div>Fecha: <span id="fecha-actual"></span></div>
+  <div>Autor: <span>Ing. Alejandro Patiño Rodríguez</span></div>
+</footer>
+
+<script>
+  // 1. FECHA Y CONTADOR DE VISITAS
+  window.addEventListener("DOMContentLoaded", function() {
+    const hoy = new Date();
+    const opcionesFecha = { day: '2-digit', month: '2-digit', year: 'numeric' };
+    document.getElementById("fecha-actual").textContent = hoy.toLocaleDateString('es-MX', opcionesFecha);
+
+    let visitas = localStorage.getItem("visitas_ijem") || 1;
+    document.getElementById("contador-visitas").textContent = visitas;
+  });
+
+  // 2. SONIDO EN EL BOTÓN DE INICIO Y BOTONES DE PRÁCTICAS
+  let audioCtx = null;
+  function iniciarAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  window.addEventListener('pointerdown', iniciarAudio, { once: true });
+
+  function reproducirSonido(tipo) {
+    iniciarAudio();
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    if (tipo === 'hover') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+      gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } else if (tipo === 'click') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.18);
+      gainNode.gain.setValueAtTime(0.25, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.18);
+    }
+  }
+
+  const btnVolver = document.querySelector('.boton-volver');
+  btnVolver.addEventListener('mouseenter', () => reproducirSonido('hover'));
+  btnVolver.addEventListener('click', function(e) {
+    e.preventDefault();
+    reproducirSonido('click');
+    const destino = this.getAttribute('href');
+    setTimeout(() => { window.location.href = destino; }, 220);
+  });
+
+  const btnsPracticas = document.querySelectorAll('.boton-practica');
+  btnsPracticas.forEach(btn => {
+    btn.addEventListener('mouseenter', () => reproducirSonido('hover'));
+    btn.addEventListener('click', () => reproducirSonido('click'));
+  });
+
+  // 3. FONDO ANIMADO TEMA INFORMÁTICA (LLUVIA DE CÓDIGO BINARIO Y HEXADECIMAL NEÓN)
+  window.onload = function() {
+    const canvas = document.getElementById("fondo-informatica");
+    const ctx = canvas.getContext("2d");
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const caracteres = "0101010101100101<>/{}[]#01ABCDEF";
+    const tamanoFuente = 16;
+    let columnas = Math.floor(width / tamanoFuente);
+    let gotas = [];
+
+    for (let x = 0; x < columnas; x++) {
+      gotas[x] = Math.random() * (height / tamanoFuente);
+    }
+
+    window.addEventListener("resize", function() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      columnas = Math.floor(width / tamanoFuente);
+      gotas = [];
+      for (let x = 0; x < columnas; x++) {
+        gotas[x] = Math.random() * (height / tamanoFuente);
+      }
+    });
+
+    function dibujarInformatica() {
+      // Estela negra semitransparente para el rastro luminoso
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = tamanoFuente + "px monospace";
+
+      for (let i = 0; i < gotas.length; i++) {
+        const texto = caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+        // Alterna brillo blanco neón en la punta y azul cian en el resto
+        if (Math.random() > 0.85) {
+          ctx.fillStyle = "#e0ffff";
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = "#00f3ff";
+        } else {
+          ctx.fillStyle = "rgba(0, 243, 255, 0.65)";
+          ctx.shadowBlur = 0;
+        }
+        ctx.fillText(texto, i * tamanoFuente, gotas[i] * tamanoFuente);
+
+        if (gotas[i] * tamanoFuente > height && Math.random() > 0.975) {
+          gotas[i] = 0;
+        }
+        gotas[i]++;
+      }
+    }
+
+    setInterval(dibujarInformatica, 45);
+  };
+</script>
+</body>
+</html>
